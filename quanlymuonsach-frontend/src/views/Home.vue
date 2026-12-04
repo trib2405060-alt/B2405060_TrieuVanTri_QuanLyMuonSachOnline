@@ -13,29 +13,41 @@
             </div>
         </section>
 
-        <section id="gioi-thieu" class="library-intro row gy-4 align-items-start" aria-labelledby="intro-title">
-            <div class="col-lg-5">
-                <h2 id="intro-title">Về thư viện</h2>
-                <p>Tài liệu phục vụ học tập, đọc và nghiên cứu.</p>
+        <section class="my-5" aria-labelledby="featured-books-title">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                <h2 id="featured-books-title" class="book-heading mb-0">Sách nổi bật</h2>
+                <RouterLink class="book-back" :to="{ name: 'book-search' }">Xem danh mục sách</RouterLink>
             </div>
-            <div class="col-lg-7">
-                <div class="row g-3">
-                    <div class="col-sm-6">
-                        <article class="info-card h-100">
-                            <i class="fa fa-search" aria-hidden="true"></i>
-                            <h3>Tra cứu sách</h3>
-                            <p>Tìm tài liệu theo tên sách hoặc tác giả.</p>
-                        </article>
-                    </div>
-                    <div class="col-sm-6">
-                        <article class="info-card h-100">
-                            <i class="fa fa-bookmark-o" aria-hidden="true"></i>
-                            <h3>Mượn và trả sách</h3>
-                            <p>Nhận và trả sách trực tiếp tại thư viện.</p>
-                        </article>
-                    </div>
-                </div>
-            </div>
+            <p v-if="loadingBooks" class="book-state book-surface" role="status">Đang tải danh mục sách…</p>
+            <p v-else-if="booksError" class="alert alert-danger mb-0" role="alert">Chưa tải được danh mục sách.</p>
+            <p v-else-if="!featuredBooks.length" class="book-state book-surface">Chưa có sách nào.</p>
+            <ul v-else class="list-unstyled row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4 mb-0">
+                <li v-for="book in featuredBooks" :key="book.MaSach" class="col">
+                    <BookCard :book="book" />
+                </li>
+            </ul>
         </section>
     </div>
 </template>
+
+<script>
+import BookCard from '../components/BookCard.vue';
+import bookService from '../services/sach.service.js';
+
+export default {
+    components: { BookCard },
+    data() {
+        return { featuredBooks: [], loadingBooks: true, booksError: false };
+    },
+    async mounted() {
+        try {
+            const books = await bookService.getAll();
+            this.featuredBooks = books.slice(0, 4);
+        } catch {
+            this.booksError = true;
+        } finally {
+            this.loadingBooks = false;
+        }
+    },
+};
+</script>

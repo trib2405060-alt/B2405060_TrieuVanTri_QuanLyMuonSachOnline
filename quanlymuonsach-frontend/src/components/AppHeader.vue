@@ -7,11 +7,10 @@
                 <span>Thư viện</span>
             </RouterLink>
             <div class="header-links">
-                <RouterLink class="site-link" :class="{ 'is-current': $route.name === 'home' && !$route.hash }"
-                            :aria-current-value="$route.hash ? null : 'page'" :to="{ name: 'home' }">Trang chủ</RouterLink>
-                <RouterLink class="site-link" :class="{ 'is-current': $route.hash === '#gioi-thieu' }"
-                            :aria-current-value="$route.hash === '#gioi-thieu' ? 'location' : null"
-                            :to="{ name: 'home', hash: '#gioi-thieu' }">Giới thiệu</RouterLink>
+                <RouterLink class="site-link" exact-active-class="is-current"
+                            :to="{ name: 'home' }">Trang chủ</RouterLink>
+                <RouterLink class="site-link" exact-active-class="is-current"
+                            :to="{ name: 'about' }">Giới thiệu</RouterLink>
                 <RouterLink class="site-link" active-class="is-current"
                             :class="{ 'is-current': $route.name === 'book-detail' }"
                             :to="{ name: 'book-search' }">Tra cứu sách</RouterLink>

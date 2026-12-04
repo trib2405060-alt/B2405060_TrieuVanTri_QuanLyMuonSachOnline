@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import Home from '../views/Home.vue';
+import About from '../views/About.vue';
 import Login from '../views/Login.vue';
 import Register from '../views/Register.vue';
 import BookSearch from '../views/BookSearch.vue';
@@ -23,6 +24,7 @@ const router = createRouter({
     history: createWebHistory(import.meta.env.BASE_URL),
     routes: [
         { path: '/', name: 'home', component: Home, meta: { title: 'Trang chủ' } },
+        { path: '/gioi-thieu', name: 'about', component: About, meta: { title: 'Giới thiệu' } },
         { path: '/sach', name: 'book-search', component: BookSearch, meta: { title: 'Tra cứu sách' } },
         { path: '/sach/:maSach', name: 'book-detail', component: BookDetail, props: true, meta: { title: 'Chi tiết sách' } },
         { path: '/yeu-cau-muon-sach', name: 'my-borrow-requests', component: MyBorrowRequests, meta: { title: 'Yêu cầu mượn sách của tôi', roles: ['DOC_GIA'] } },
@@ -44,7 +46,6 @@ const router = createRouter({
     ],
     scrollBehavior(to, from, savedPosition) {
         if (savedPosition) return savedPosition;
-        if (to.hash === '#gioi-thieu') return { el: to.hash };
         return { top: 0 };
     },
 });
