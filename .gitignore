@@ -1,0 +1,41 @@
+# Tài liệu nội bộ và source mẫu
+/AGENTS.md
+/docs/
+
+# Thư viện, bản build và cache
+node_modules/
+dist/
+.cache/
+.vite/
+.vite-temp/
+coverage/
+*.log
+logs/
+
+# Cấu hình cục bộ và thông tin xác thực
+.env
+.env.*
+!.env.example
+.envrc
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Dữ liệu và bản sao MongoDB
+.mongodb/
+.mongo/
+/data/
+/quanlymuonsach-backend/data/
+libraryRS/
+mongodb-data/
+dump/
+backups/
+WiredTiger*
+mongod.lock
+*.wt
+*.bson
+*.bson.gz
+*.archive
+*.archive.gz
