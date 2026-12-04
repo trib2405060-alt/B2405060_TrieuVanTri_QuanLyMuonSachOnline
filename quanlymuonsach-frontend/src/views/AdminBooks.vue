@@ -235,7 +235,8 @@ export default {
             if (this.publisherFilter) params.MaNXB = this.publisherFilter;
             if (this.categoryFilter) params.MaTheLoai = this.categoryFilter;
             try {
-                this.books = await bookService.getAll(params);
+                const books = await bookService.getAll(params);
+                this.books = books.sort((a, b) => a.MaSach.localeCompare(b.MaSach, 'vi'));
                 this.appliedFilter = Object.keys(params).length > 0;
             } catch (error) {
                 this.listError = error.response?.data?.message || 'Chưa tải được danh mục sách.';

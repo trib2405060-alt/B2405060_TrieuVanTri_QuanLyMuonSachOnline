@@ -9,7 +9,7 @@
                 </RouterLink>
             </div>
             <div class="hero-photo col-lg-6">
-                <img src="/trangchuthuvien.jpg" alt="Phòng đọc thư viện với kệ sách và dãy bàn gỗ">
+                <img src="/trangchuthuvien.jpg" alt="hinhcavoi">
             </div>
         </section>
 

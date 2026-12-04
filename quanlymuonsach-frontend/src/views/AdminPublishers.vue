@@ -121,7 +121,8 @@ export default {
             this.listError = '';
             const name = this.searchName;
             try {
-                this.items = await service.getAll(name);
+                const items = await service.getAll(name);
+                this.items = items.sort((a, b) => a.MaNXB.localeCompare(b.MaNXB, 'vi'));
                 this.appliedName = name;
             } catch (error) {
                 this.listError = error.response?.data?.message || 'Chưa tải được danh sách nhà xuất bản.';
