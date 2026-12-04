@@ -9,8 +9,6 @@
             <div class="header-links">
                 <RouterLink class="site-link" exact-active-class="is-current"
                             :to="{ name: 'home' }">Trang chủ</RouterLink>
-                <RouterLink class="site-link" exact-active-class="is-current"
-                            :to="{ name: 'about' }">Giới thiệu</RouterLink>
                 <RouterLink class="site-link" active-class="is-current"
                             :class="{ 'is-current': $route.name === 'book-detail' }"
                             :to="{ name: 'book-search' }">Tra cứu sách</RouterLink>
@@ -20,13 +18,13 @@
                     <RouterLink class="site-link" active-class="is-current"
                                 :to="{ name: 'my-borrow-history' }">Lịch sử mượn sách</RouterLink>
                     <RouterLink class="site-link" active-class="is-current"
-                                :to="{ name: 'my-fines' }">Phiếu phạt của tôi</RouterLink>
+                                :to="{ name: 'my-fines' }">Thông tin vi phạm</RouterLink>
                 </template>
                 <template v-if="session.user?.VaiTro === 'QUAN_LY'">
                     <RouterLink class="site-link" :class="{ 'is-current': $route.name?.startsWith('catalog-') }"
                                 :to="{ name: 'catalog-books' }">Quản lý danh mục</RouterLink>
                     <RouterLink class="site-link" active-class="is-current"
-                                :to="{ name: 'manage-borrow-requests' }">Xét duyệt yêu cầu mượn</RouterLink>
+                                :to="{ name: 'manage-borrow-requests' }">Duyệt mượn sách</RouterLink>
                     <RouterLink class="site-link" active-class="is-current"
                                 :to="{ name: 'manage-loans' }">Quản lý mượn trả</RouterLink>
                     <RouterLink class="site-link" active-class="is-current"
@@ -40,6 +38,8 @@
                     <RouterLink class="site-link" active-class="is-current"
                                 :to="{ name: 'manage-policies' }">Quản lý quy định</RouterLink>
                 </template>
+                 <RouterLink class="site-link" exact-active-class="is-current"
+                            :to="{ name: 'about' }">Giới thiệu</RouterLink>
             </div>
             <span v-if="session.restoring" class="header-session" role="status">Đang kiểm tra phiên…</span>
             <div v-else-if="session.user" class="header-session">
