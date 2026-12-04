@@ -15,9 +15,10 @@
                     {{ book.TenSach }}
                 </RouterLink>
             </h2>
-            <p class="book-author mb-3">{{ book['NguonGoc/TacGia'] }}</p>
-            <div class="mt-auto">
-                <span v-if="book.SoQuyenCon > 0" class="badge text-bg-success">Còn sách</span>
+            <p class="book-author mb-2">{{ book['NguonGoc/TacGia'] }}</p>
+            <p class="book-price fw-bold mb-3">{{ formatMoney(book.DonGia) }}</p>
+            <div class="d-flex flex-wrap align-items-center gap-2 mt-auto">
+                <span v-if="book.SoQuyenCon > 0" class="badge text-bg-success">Còn {{ book.SoQuyenCon }} quyển</span>
                 <span v-else class="badge text-bg-secondary">Hết sách</span>
             </div>
         </div>
@@ -25,6 +26,8 @@
 </template>
 
 <script>
+import { formatMoney } from '../utils/loan-display.js';
+
 export default {
     props: {
         book: { type: Object, required: true },
@@ -38,6 +41,9 @@ export default {
             return !this.coverFailed && /^https?:\/\//i.test(this.book.HinhAnh);
         },
     },
+    methods: {
+        formatMoney,
+    },
     watch: {
         'book.HinhAnh'() {
             this.coverFailed = false;
@@ -45,3 +51,9 @@ export default {
     },
 };
 </script>
+
+<style scoped>
+.book-price {
+    color: var(--forest);
+}
+</style>

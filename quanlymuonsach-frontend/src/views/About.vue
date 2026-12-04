@@ -3,8 +3,7 @@
         <header class="mb-4">
             <h1 class="book-heading mb-2">Giới thiệu thư viện</h1>
             <p class="book-author mb-0">
-                Thư viện trực tuyến hỗ trợ tra cứu tài liệu, gửi yêu cầu mượn sách
-                và theo dõi quá trình mượn trả.
+                Kết nối tri thức – Đồng hành cùng học tập
             </p>
         </header>
 
@@ -24,9 +23,9 @@
                     <i class="fa fa-bookmark-o" aria-hidden="true"></i>
                     <h2 id="about-services" class="h5">Dịch vụ thư viện</h2>
                     <ul class="mb-0">
-                        <li>Tra cứu sách theo tên, tác giả, thể loại hoặc nhà xuất bản.</li>
-                        <li>Đăng ký mượn trực tuyến, nhận và trả sách tại thư viện.</li>
-                        <li>Xem lịch sử mượn, thông báo và phiếu phạt nếu có.</li>
+                        <li>Tra cứu tài liệu</li>
+                        <li>Đăng ký mượn sách trực tuyến</li>
+                        <li>Hỗ trợ học tập và nghiên cứu</li>
                     </ul>
                 </section>
             </div>

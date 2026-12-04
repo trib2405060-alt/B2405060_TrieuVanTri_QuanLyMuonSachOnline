@@ -64,7 +64,7 @@
                                        :type="showPassword ? 'text' : 'password'" autocomplete="new-password" required>
                             </div>
                         </div>
-                        <div id="password-rule" class="form-text mt-2">Tối thiểu 8 ký tự, tối đa 72 byte UTF-8.</div>
+                        <div id="password-rule" class="form-text mt-2">Tối thiểu 8 ký tự</div>
                         <div class="form-check mt-2 mb-3">
                             <input id="register-show-password" v-model="showPassword" class="form-check-input" type="checkbox">
                             <label class="form-check-label" for="register-show-password">Hiện mật khẩu</label>
